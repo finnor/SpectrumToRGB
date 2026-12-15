@@ -2,14 +2,16 @@
   "name": "spectrum-to-rgb",
   "version": "1.0.5",
   "description": "Takes an input spectrum and converts it to an RGB color",
-  "main": "dist/spectrum-to-rgb.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "webpack --mode=development",
-    "build:prod": "webpack --mode=production",
-    "lint": "eslint --fix src"
-  },
-  "keywords": [],
+  "keywords": [
+    "spectrum",
+    "color",
+    "colour",
+    "rgb",
+    "srgb",
+    "cie",
+    "reflectance",
+    "absorbance"
+  ],
   "author": "Adrian Flannery",
   "homepage": "https://github.com/finnor/SpectrumToRGB#readme",
   "repository": {
@@ -17,13 +19,52 @@
     "url": "https://github.com/finnor/SpectrumToRGB.git"
   },
   "license": "MIT",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/spectrum-to-rgb.min.js",
+  "jsdelivr": "./dist/spectrum-to-rgb.min.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsup",
+    "build:prod": "tsup --env.NODE_ENV production",
+    "examples": "npm run build && node scripts/render-examples.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "prepare": "husky",
+    "prepack": "npm run build:prod"
+  },
   "devDependencies": {
-    "@typescript-eslint/eslint-plugin": "^4.11.1",
-    "@typescript-eslint/parser": "^4.11.1",
-    "eslint": "^7.17.0",
-    "ts-loader": "^8.0.13",
-    "typescript": "^4.1.3",
-    "webpack": "^5.11.1",
-    "webpack-cli": "^4.3.1"
+    "@eslint/js": "^10.0.1",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.20.8",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "husky": "^9.1.7",
+    "jest": "^30.5.2",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.3",
+    "ts-jest": "^29.4.15",
+    "tsup": "^9.0.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0"
   }
 }
